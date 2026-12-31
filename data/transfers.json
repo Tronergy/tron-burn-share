@@ -1,0 +1,58 @@
+{
+ "2026-12-22": {
+  "blocks_read": 480,
+  "transfers_read": 39950,
+  "full_fee_pct": 8.0,
+  "full_fee_pct_95": [
+   7.6,
+   8.5
+  ],
+  "senders_burning_in_sample": 2916,
+  "transfers_per_day": 2396000,
+  "full_fee_per_day": 193000,
+  "under_10_usdt_per_day": 321000,
+  "full_fee_to_address_without_usdt_per_day": 52000
+ },
+ "2026-12-23": {
+  "blocks_read": 480,
+  "transfers_read": 39567,
+  "full_fee_pct": 8.5,
+  "full_fee_pct_95": [
+   7.7,
+   9.7
+  ],
+  "senders_burning_in_sample": 3245,
+  "transfers_per_day": 2373000,
+  "full_fee_per_day": 203000,
+  "under_10_usdt_per_day": 330000,
+  "full_fee_to_address_without_usdt_per_day": 42000
+ },
+ "2026-12-29": {
+  "blocks_read": 480,
+  "transfers_read": 36337,
+  "full_fee_pct": 15.3,
+  "full_fee_pct_95": [
+   14.4,
+   16.1
+  ],
+  "senders_burning_in_sample": 5258,
+  "transfers_per_day": 2180000,
+  "full_fee_per_day": 333000,
+  "under_10_usdt_per_day": 120000,
+  "full_fee_to_address_without_usdt_per_day": 109000
+ },
+ "2026-12-30": {
+  "blocks_read": 480,
+  "transfers_read": 37477,
+  "full_fee_pct": 15.5,
+  "full_fee_pct_95": [
+   14.3,
+   16.8
+  ],
+  "senders_burning_in_sample": 5684,
+  "transfers_per_day": 2248000,
+  "full_fee_per_day": 349000,
+  "under_10_usdt_per_day": 118000,
+  "full_fee_to_address_without_usdt_per_day": 100000
+ }
+}
