@@ -6,6 +6,9 @@ sys.path.insert(0, str(ROOT))
 import burn_share as b
 import transfer_study
 
+# The address of the stopped fee service, named in wallet-fee-2026-12-24/README.md. No sender is ever named.
+SERVICE = {"4129228e5d382b7a2c2a0dbc05e6d6507f4dbb3bbe", "TDii6vao7xyWg2rKPbCPWVRpSmne8xcqYx"}
+
 
 def day(name, share, source="tronscan"):
     return b.row(name, 1000, share * 10, source)
@@ -99,7 +102,8 @@ class Files(unittest.TestCase):
     def test_no_wallet_address_anywhere(self):
         for path in [p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts and "__pycache__" not in p.parts]:
             found = re.findall(r"\bT[1-9A-HJ-NP-Za-km-z]{33}\b|\b41[0-9a-f]{40}\b", path.read_text())
-            self.assertLessEqual(set(found), {transfer_study.USDT}, path)
+            allowed = {transfer_study.USDT} | (SERVICE if path.parent.name == "wallet-fee-2026-12-24" or path == pathlib.Path(__file__).resolve() else set())
+            self.assertLessEqual(set(found), allowed, path)
 
 
 if __name__ == "__main__":
