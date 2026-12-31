@@ -119,6 +119,15 @@ class Published(unittest.TestCase):
         text = (ROOT / "README.md").read_text()
         self.assertEqual(m.readme(text, self.report), text)
 
+    def test_the_rise_adds_up_and_the_readme_says_it(self):
+        rise, text = self.report["rise"], (ROOT / "README.md").read_text()
+        for part in (rise["one_wallet_program"], rise["whole_chain"]):
+            self.assertAlmostEqual(part["rise"]["value"], part["after"]["value"] - part["before"]["value"], delta=2)
+            self.assertIn(f"{round(part['rise']['value'], -3):,}", text)
+            self.assertIn(f"±{round(part['rise']['margin'], -3):,}", text)
+        self.assertIn(f"{round(rise['payments_to_the_service']['before']['value'], -3):,}", text)
+        self.assertEqual(rise["payments_to_the_service"]["after"]["value"], 0)
+
     def test_the_check_with_whole_hours_held(self):
         check = json.loads((FOLDER / "check.json").read_text())
         self.assertEqual(len(check["hours"]), 2)

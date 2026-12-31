@@ -384,6 +384,8 @@ def readme(text, report):
 def build(month, state, root=b.ROOT):
     get = lambda name: json.loads((state / name).read_text())
     report, table, blocks = figures(month, get("hours.json"), lines(state / "blocks.jsonl"), get("explorer.json"), get("prices.json"))
+    if (state / "rise.json").exists():
+        report["rise"] = get("rise.json")
     folder = root / "data" / month
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "report.json").write_text(json.dumps(report, indent=1) + "\n")

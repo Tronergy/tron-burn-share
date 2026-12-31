@@ -50,7 +50,7 @@ We compared both ways on three days of 2026 with 400 blocks each:
 | Tue 29 December | 36,337 | 15.3% | 14.4 to 16.1 | 120,000 |
 | Wed 30 December | 37,477 | 15.5% | 14.3 to 16.8 | 118,000 |
 
-Two things happened. Many ordinary senders began to burn for the full energy, from Monday 28 December. And a large flow of small transfers that got its energy from staked TRX stopped on 24 December, so the total fell. On 29 December the lost flow explains about one of the 6.6 points of the rise. The end of a year also brings more burning: in 2025 the share went from 9.4% on Sunday 28 December to 14.5% on Monday 29 December. We do not know why so many senders had no energy. No single sender explains it.
+Two things happened. Many ordinary senders began to burn for the full energy, from Monday 28 December. And a large flow of small transfers that got its energy from staked TRX stopped on 24 December, so the total fell. On 29 December the lost flow explains about one of the 6.6 points of the rise. The end of a year also brings more burning: in 2025 the share went from 9.4% on Sunday 28 December to 14.5% on Monday 29 December. No single sender explains it. For the cause, see the next chapter.
 
 ## The month of December 2026: TRX burned to send USDT
 
@@ -59,6 +59,8 @@ Two things happened. Many ordinary senders began to burn for the full energy, fr
 <!-- end month -->
 
 A plain transfer is a direct call of `transfer` on the USDT contract. We read ten random blocks of every hour and took the fees from the receipts, so these are estimates with a margin. The sum for all contracts is the daily series above.
+
+**Why burning rose.** On 24 December at about 16:00 UTC a fee service used by one wallet program stopped on the chain. Payments to it fell from about 76,000 a day to none in our sample. Since then the users of that program add about 130,000 full-fee transfers a day (±5,000). The whole chain added about 142,000 (±26,000). This compares the last five working days before with 28 to 30 December. The numbers are under `rise` in `report.json`. We recognise the program by the form of its transactions. Its name is not proven, so we do not give one.
 
 | File | Content |
 | --- | --- |

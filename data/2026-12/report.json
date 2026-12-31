@@ -108,5 +108,59 @@
    "value": 24.6,
    "margin": 0.1
   }
+ },
+ "rise": {
+  "note": "A day. Transfers that burned TRX for all their energy. The wallet program is recognised by the form of its transactions; its name is not proven, so we do not give one.",
+  "stopped": "2026-12-24T16:00Z",
+  "days_before": [
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23"
+  ],
+  "days_after": [
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30"
+  ],
+  "one_wallet_program": {
+   "before": {
+    "value": 1824,
+    "margin": 418
+   },
+   "after": {
+    "value": 131834,
+    "margin": 4850
+   },
+   "rise": {
+    "value": 130010,
+    "margin": 4868
+   }
+  },
+  "whole_chain": {
+   "before": {
+    "value": 193958,
+    "margin": 11836
+   },
+   "after": {
+    "value": 336433,
+    "margin": 23224
+   },
+   "rise": {
+    "value": 142475,
+    "margin": 26066
+   }
+  },
+  "payments_to_the_service": {
+   "before": {
+    "value": 76226,
+    "margin": 2734
+   },
+   "after": {
+    "value": 0,
+    "margin": 0
+   }
+  }
  }
 }
