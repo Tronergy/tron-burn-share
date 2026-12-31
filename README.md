@@ -52,6 +52,26 @@ We compared both ways on three days of 2026 with 400 blocks each:
 
 Two things happened. Many ordinary senders began to burn for the full energy, from Monday 28 December. And a large flow of small transfers that got its energy from staked TRX stopped on 24 December, so the total fell. On 29 December the lost flow explains about one of the 6.6 points of the rise. The end of a year also brings more burning: in 2025 the share went from 9.4% on Sunday 28 December to 14.5% on Monday 29 December. We do not know why so many senders had no energy. No single sender explains it.
 
+## The month of December 2026: TRX burned to send USDT
+
+<!-- month:en -->
+**2026-12-01 to 2026-12-29:** plain USDT transfers burned about **47,763,000 TRX** for energy (95% margin ±714,000). That is 94.8% of all TRX burned for contract energy (50,456,000 TRX). 6,179,000 of 63,175,000 transfers burned (9.8%), 7.73 TRX on average, middle value 6.43 TRX. Failed transfers burned 140,000 TRX more (±20,000).
+<!-- end month -->
+
+A plain transfer is a direct call of `transfer` on the USDT contract. We read ten random blocks of every hour and took the fees from the receipts, so these are estimates with a margin. The sum for all contracts is the daily series above.
+
+| File | Content |
+| --- | --- |
+| [report.json](data/2026-12/report.json) | Every number of the report with its margin |
+| [days.csv](data/2026-12/days.csv) | One line for each day |
+| [blocks.csv](data/2026-12/blocks.csv) | The blocks that we read, so that you can compute the sums again |
+| [check.json](data/2026-12/check.json) | The estimate against two hours that we read block by block |
+
+- Transfers inside other contracts (exchanges, bridges, payment contracts, `transferFrom`) are not in the USDT number. Bandwidth has its own line in `report.json`.
+- The top senders are addresses in our sample. One owner can have many addresses. We publish no address.
+- `rent` uses the [public price history](https://github.com/Tronergy/tron-energy-price-history) of one seller, us, and only the hours that it covers. Nobody has shown that so much energy was for sale at that price.
+- To read the month yourself: `python3 month_report.py read 2026-12 --state FOLDER`, then `build`. Free nodes keep receipts for about 30 days.
+
 ## Limits
 
 - A burned share says nothing about what senders paid for rented energy.
@@ -73,6 +93,12 @@ We are [Tronergy](https://tronergy.io). We rent TRON energy, so a high burned sh
 **2026-12-30** сжигание TRX оплатило **16.18%** всей энергии в сети TRON, около 3,118,038 TRX. За последние 7 дней: 13.6%. За 7 дней до них: 8.4%.
 <!-- end -->
 
+Декабрь 2026 года, сколько TRX сожгли переводы USDT ([данные](data/2026-12)):
+
+<!-- month:ru -->
+**С 2026-12-01 по 2026-12-29:** обычные переводы USDT сожгли за энергию около **47,763,000 TRX** (погрешность ±714,000, 95%). Это 94.8% всех TRX, сожжённых за энергию контрактов (50,456,000 TRX). TRX сжигали 6,179,000 переводов из 63,175,000 (9.8%), в среднем 7.73 TRX, медиана 6.43 TRX. Неудачные переводы сожгли ещё 140,000 TRX (±20,000).
+<!-- end month -->
+
 - Данные: дневная статистика энергии TronScan. Если за день её ещё нет, скрипт оценивает долю по 400 случайным блокам и пишет это в столбце `source`.
 - Проверить день самому: `python3 burn_share.py sample 2026-12-29`. Ключ не нужен.
 - Доля не показывает, сколько отправители заплатили за аренду энергии.
@@ -87,6 +113,12 @@ We are [Tronergy](https://tronergy.io). We rent TRON energy, so a high burned sh
 <!-- today:zh -->
 **2026-12-30**，TRON 网络消耗的能量中有 **16.18%** 通过燃烧 TRX 支付，约 3,118,038 TRX。最近 7 天：13.6%。再往前 7 天：8.4%。
 <!-- end -->
+
+2026 年 12 月，USDT 转账燃烧了多少 TRX（[数据](data/2026-12)）：
+
+<!-- month:zh -->
+**2026-12-01 至 2026-12-29：** 普通 USDT 转账为能量燃烧了约 **47,763,000 TRX**（95% 误差 ±714,000），占全部合约能量燃烧量（50,456,000 TRX）的 94.8%。63,175,000 笔转账中有 6,179,000 笔燃烧了 TRX（9.8%），平均 7.73 TRX，中位数 6.43 TRX。失败的转账另外燃烧了 140,000 TRX（±20,000）。
+<!-- end month -->
 
 - 数据来自 TronScan 的每日能量统计。当天数据尚未公布时，脚本用 400 个随机区块估算，并在 `source` 列注明。
 - 自行核对某一天：`python3 burn_share.py sample 2026-12-29`，不需要密钥。

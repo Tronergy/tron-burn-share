@@ -1,0 +1,64 @@
+{
+ "draws": 2000,
+ "hours": {
+  "2026-12-10T14:00Z": {
+   "blocks": 1200,
+   "usdt_trx_burned": 124453,
+   "usdt_transfers": 149130,
+   "all_contracts_trx_burned": 129372
+  },
+  "2026-12-29T03:00Z": {
+   "blocks": 1200,
+   "usdt_trx_burned": 60243,
+   "usdt_transfers": 60725,
+   "all_contracts_trx_burned": 62175
+  }
+ },
+ "measures": {
+  "usdt_trx_burned": {
+   "truth": 184696,
+   "10_blocks_an_hour": {
+    "mean_estimate": 184856,
+    "inside_95_pct": 92.5,
+    "real_spread": 18431,
+    "computed_spread": 18341
+   },
+   "100_blocks_an_hour": {
+    "mean_estimate": 184738,
+    "inside_95_pct": 94.2,
+    "real_spread": 5631,
+    "computed_spread": 5580
+   }
+  },
+  "usdt_transfers": {
+   "truth": 209855,
+   "10_blocks_an_hour": {
+    "mean_estimate": 209459,
+    "inside_95_pct": 85.5,
+    "real_spread": 17170,
+    "computed_spread": 16980
+   },
+   "100_blocks_an_hour": {
+    "mean_estimate": 209658,
+    "inside_95_pct": 93.3,
+    "real_spread": 5025,
+    "computed_spread": 5168
+   }
+  },
+  "all_contracts_trx_burned": {
+   "truth": 191547,
+   "10_blocks_an_hour": {
+    "mean_estimate": 192335,
+    "inside_95_pct": 92.3,
+    "real_spread": 18697,
+    "computed_spread": 19069
+   },
+   "100_blocks_an_hour": {
+    "mean_estimate": 191404,
+    "inside_95_pct": 95.0,
+    "real_spread": 5779,
+    "computed_spread": 5760
+   }
+  }
+ }
+}
