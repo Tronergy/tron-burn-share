@@ -60,7 +60,7 @@ Two things happened. Many ordinary senders began to burn for the full energy, fr
 
 A plain transfer is a direct call of `transfer` on the USDT contract. We read ten random blocks of every hour and took the fees from the receipts, so these are estimates with a margin. The sum for all contracts is the daily series above.
 
-**Why burning rose.** On 24 December at about 16:00 UTC a fee service used by one wallet program stopped on the chain. Payments to it fell from about 76,000 a day to none in our sample. Since then the users of that program add about 130,000 full-fee transfers a day (±5,000). The whole chain added about 142,000 (±26,000). This compares the last five working days before with 28 to 30 December. The numbers are under `rise` in `report.json`. We recognise the program by the form of its transactions. Its name is not proven, so we do not give one.
+**Why burning rose.** On 24 December at about 16:00 UTC a fee service used by what looks like one wallet program almost stopped on the chain. Payments to it fell from about 76,000 a day to none in our sample. Since then the users of that program add about 130,000 full-fee transfers a day (±5,000). The whole chain added about 142,000 (±26,000). This compares the last five working days before with 28 to 30 December. The numbers are under `rise` in `report.json`. We recognise the program by the form of its transactions. We have not proven which program it is.
 
 | File | Content |
 | --- | --- |
