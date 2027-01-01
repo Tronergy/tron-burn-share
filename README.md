@@ -55,7 +55,7 @@ Two things happened. Many ordinary senders began to burn for the full energy, fr
 ## The month of December 2026: TRX burned to send USDT
 
 <!-- month:en -->
-**2026-12-01 to 2026-12-30:** plain USDT transfers burned about **51,120,000 TRX** for energy (95% margin ±825,000). That is 94.9% of all TRX burned for contract energy (53,574,000 TRX). 6,599,000 of 65,472,000 transfers burned (10.1%), 7.75 TRX on average, middle value 6.43 TRX. Failed transfers burned 144,000 TRX more (±20,000).
+**2026-12-01 to 2026-12-31:** plain USDT transfers burned about **53,343,000 TRX** for energy (95% margin ±837,000). That is 95.0% of all TRX burned for contract energy (55,908,000 TRX). 6,867,000 of 67,519,000 transfers burned (10.2%), 7.77 TRX on average, middle value 6.43 TRX. Failed transfers burned 155,000 TRX more (±20,000).
 <!-- end month -->
 
 A plain transfer is a direct call of `transfer` on the USDT contract. We read ten random blocks of every hour and took the fees from the receipts, so these are estimates with a margin. The sum for all contracts is the daily series above.
@@ -98,7 +98,7 @@ We are [Tronergy](https://tronergy.io). We rent TRON energy, so a high burned sh
 Декабрь 2026 года, сколько TRX сожгли переводы USDT ([данные](data/2026-12)):
 
 <!-- month:ru -->
-**С 2026-12-01 по 2026-12-30:** обычные переводы USDT сожгли за энергию около **51,120,000 TRX** (погрешность ±825,000, 95%). Это 94.9% всех TRX, сожжённых за энергию контрактов (53,574,000 TRX). TRX сжигали 6,599,000 переводов из 65,472,000 (10.1%), в среднем 7.75 TRX, медиана 6.43 TRX. Неудачные переводы сожгли ещё 144,000 TRX (±20,000).
+**С 2026-12-01 по 2026-12-31:** обычные переводы USDT сожгли за энергию около **53,343,000 TRX** (погрешность ±837,000, 95%). Это 95.0% всех TRX, сожжённых за энергию контрактов (55,908,000 TRX). TRX сжигали 6,867,000 переводов из 67,519,000 (10.2%), в среднем 7.77 TRX, медиана 6.43 TRX. Неудачные переводы сожгли ещё 155,000 TRX (±20,000).
 <!-- end month -->
 
 - Данные: дневная статистика энергии TronScan. Если за день её ещё нет, скрипт оценивает долю по 400 случайным блокам и пишет это в столбце `source`.
@@ -119,7 +119,7 @@ We are [Tronergy](https://tronergy.io). We rent TRON energy, so a high burned sh
 2026 年 12 月，USDT 转账燃烧了多少 TRX（[数据](data/2026-12)）：
 
 <!-- month:zh -->
-**2026-12-01 至 2026-12-30：** 普通 USDT 转账为能量燃烧了约 **51,120,000 TRX**（95% 误差 ±825,000），占全部合约能量燃烧量（53,574,000 TRX）的 94.9%。65,472,000 笔转账中有 6,599,000 笔燃烧了 TRX（10.1%），平均 7.75 TRX，中位数 6.43 TRX。失败的转账另外燃烧了 144,000 TRX（±20,000）。
+**2026-12-01 至 2026-12-31：** 普通 USDT 转账为能量燃烧了约 **53,343,000 TRX**（95% 误差 ±837,000），占全部合约能量燃烧量（55,908,000 TRX）的 95.0%。67,519,000 笔转账中有 6,867,000 笔燃烧了 TRX（10.2%），平均 7.77 TRX，中位数 6.43 TRX。失败的转账另外燃烧了 155,000 TRX（±20,000）。
 <!-- end month -->
 
 - 数据来自 TronScan 的每日能量统计。当天数据尚未公布时，脚本用 400 个随机区块估算，并在 `source` 列注明。

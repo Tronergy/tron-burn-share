@@ -1,23 +1,23 @@
 {
  "month": "2026-12",
  "from": "2026-12-01",
- "to": "2026-12-30",
- "days": 30,
- "complete": false,
- "blocks": 863731,
- "blocks_read": 7200,
+ "to": "2026-12-31",
+ "days": 31,
+ "complete": true,
+ "blocks": 892519,
+ "blocks_read": 7440,
  "blocks_per_hour": 10,
  "all_contracts": {
-  "trx_burned": 53574152,
-  "trx_burned_per_day": 1785805,
-  "energy_burned": 535741507056,
-  "burn_share_pct": 9.5,
+  "trx_burned": 55907503,
+  "trx_burned_per_day": 1803468,
+  "energy_burned": 559075014098,
+  "burn_share_pct": 9.6,
   "sources": [
    "tronscan"
   ],
   "our_sample": {
-   "value": 53878820,
-   "margin": 869987
+   "value": 56168175,
+   "margin": 882392
   },
   "month_before": {
    "month": "2026-11",
@@ -25,31 +25,31 @@
    "trx_burned": 51536927,
    "trx_burned_per_day": 1717898
   },
-  "change_per_day_pct": 4.0
+  "change_per_day_pct": 5.0
  },
  "usdt_transfers": {
   "count": {
-   "value": 65471799,
-   "margin": 626232
+   "value": 67518903,
+   "margin": 635380
   },
   "burning": {
-   "value": 6599396,
-   "margin": 114260
+   "value": 6867254,
+   "margin": 115447
   },
   "burning_pct": {
-   "value": 10.1,
+   "value": 10.2,
    "margin": 0.2
   },
   "trx_burned": {
-   "value": 51119784,
-   "margin": 825384
+   "value": 53342618,
+   "margin": 836830
   },
   "part_of_all_burned_pct": {
-   "value": 94.9,
-   "margin": 0.5
+   "value": 95.0,
+   "margin": 0.4
   },
   "average_trx": {
-   "value": 7.75,
+   "value": 7.77,
    "margin": 0.03
   },
   "middle_trx": {
@@ -60,52 +60,52 @@
    ]
   },
   "bandwidth_trx": {
-   "value": 8335800,
-   "margin": 47160
+   "value": 8568014,
+   "margin": 48524
   }
  },
  "failed_transfers": {
   "count": {
-   "value": 398276,
-   "margin": 13207
+   "value": 403674,
+   "margin": 13309
   },
   "burning": {
-   "value": 66459,
-   "margin": 8636
+   "value": 70298,
+   "margin": 8753
   },
   "trx_burned": {
-   "value": 143703,
-   "margin": 19813
+   "value": 155299,
+   "margin": 20444
   }
  },
  "senders": {
-  "burning_in_sample": 40422,
+  "burning_in_sample": 42172,
   "top_10_pct": {
-   "value": 8.9,
+   "value": 8.6,
    "margin": 0.5,
-   "other_half": 8.9
+   "other_half": 8.6
   },
   "top_100_pct": {
-   "value": 13.9,
+   "value": 13.5,
    "margin": 0.6,
-   "other_half": 13.1
+   "other_half": 12.7
   }
  },
  "rent": {
   "from": "2026-12-17T11:00Z",
-  "last_hour": "2026-12-30T23:00Z",
-  "hours": 310,
+  "last_hour": "2026-12-31T23:00Z",
+  "hours": 334,
   "hours_without_price": 15,
   "burned_trx": {
-   "value": 25339085,
-   "margin": 690044
+   "value": 27561919,
+   "margin": 703695
   },
   "rent_trx": {
-   "value": 6212027,
-   "margin": 183659
+   "value": 6714397,
+   "margin": 186294
   },
   "sun_per_energy": {
-   "value": 24.5,
+   "value": 24.4,
    "margin": 0.1
   }
  },
