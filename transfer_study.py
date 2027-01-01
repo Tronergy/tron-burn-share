@@ -14,8 +14,8 @@ NEW_HOLDER = 100_000  # A transfer to an address without USDT uses about 130,000
 
 
 def read_block(number):
-    block = b.request(b.NODE + "/wallet/getblockbynum", {"num": number})
-    receipts = {info["id"]: info.get("receipt", {}) for info in b.request(b.NODE + "/wallet/gettransactioninfobyblocknum", {"num": number})}
+    block = b.read_block(number)
+    receipts = {info["id"]: info.get("receipt", {}) for info in b.receipts(number, block)}
     rows = []
     for tx in block.get("transactions", []):
         value = tx["raw_data"]["contract"][0]["parameter"]["value"]

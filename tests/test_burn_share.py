@@ -49,13 +49,36 @@ class Chain(unittest.TestCase):
             if url.endswith("getnowblock"):
                 return {"block_header": {"raw_data": {"number": 60000, "timestamp": start + 60000 * 3000}}}
             if url.endswith("getblockbynum"):
-                return {"block_header": {"raw_data": {"timestamp": start + body["num"] * 3000}}}
-            return [{"receipt": {"energy_usage_total": 65000, "energy_fee": 1_300_000}}, {"receipt": {"energy_usage_total": 65000}}, {}]
+                return {"block_header": {"raw_data": {"number": body["num"], "timestamp": start + body["num"] * 3000}}, "transactions": [{"txID": name} for name in "abc"]}
+            fees = {"a": {"energy_usage_total": 65000, "energy_fee": 1_300_000}, "b": {"energy_usage_total": 65000}, "c": {}}
+            return [{"id": name, "blockNumber": body["num"], "receipt": receipt} for name, receipt in fees.items()]
         with mock.patch.object(b, "request", side_effect=answer):
             got = b.from_chain(dt.date(2026, 1, 1), blocks=50)
         self.assertEqual(got["burn_share_pct"], 10.0)
         self.assertEqual(got["energy_total"], 28800 * 130000)
         self.assertEqual(got["source"], "sample of 50 blocks")
+
+    def test_another_block_or_no_block_is_never_taken_for_the_one_asked(self):
+        block = lambda number: {"block_header": {"raw_data": {"number": number, "timestamp": 1}}}
+        with mock.patch.object(b.time, "sleep"):
+            with mock.patch.object(b, "request", side_effect=[{}, block(9), block(5)]) as asked:
+                self.assertEqual(b.read_block(5), block(5))
+                self.assertEqual(asked.call_count, 3)
+            for wrong in ({}, block(9), {"Error": "busy"}):
+                with mock.patch.object(b, "request", return_value=wrong), self.assertRaisesRegex(ValueError, "does not have block 5"):
+                    b.read_block(5)
+
+    def test_missing_receipts_are_no_block_without_fees(self):
+        block = {"transactions": [{"txID": "a"}]}
+        good = [{"id": "a", "blockNumber": 5}]
+        with mock.patch.object(b.time, "sleep"):
+            with mock.patch.object(b, "request", side_effect=[[], good]):
+                self.assertEqual(b.receipts(5, block), good)
+            for wrong in ([], {}, [{"id": "b", "blockNumber": 5}], [{"id": "a", "blockNumber": 9}]):
+                with mock.patch.object(b, "request", return_value=wrong), self.assertRaisesRegex(ValueError, "receipts of block 5"):
+                    b.receipts(5, block)
+            with mock.patch.object(b, "request", return_value=[]):
+                self.assertEqual(b.receipts(5, {}), [])
 
     def test_a_day_at_the_old_price_is_refused(self):
         with self.assertRaises(ValueError):

@@ -50,8 +50,16 @@ def ask(node, path, body, tries=9):
     raise last
 
 
+def get_block(number):
+    """A node that no longer has a block can answer with another one."""
+    block = ask(b.NODE, "getblockbynum", {"num": number})
+    if block["block_header"]["raw_data"].get("number") != number:
+        raise ValueError(f"asked for block {number}, got {block['block_header']['raw_data'].get('number')}")
+    return block
+
+
 def block_time(number):
-    return ask(b.NODE, "getblockbynum", {"num": number})["block_header"]["raw_data"]["timestamp"]
+    return get_block(number)["block_header"]["raw_data"]["timestamp"]
 
 
 def first_at(moment, guess):
@@ -68,7 +76,7 @@ def first_at(moment, guess):
 
 
 def read_block(number):
-    block = ask(b.NODE, "getblockbynum", {"num": number})
+    block = get_block(number)
     txs = block.get("transactions", [])
     infos = ask(b.NODE, "gettransactioninfobyblocknum", {"num": number})
     if len(infos) != len(txs):

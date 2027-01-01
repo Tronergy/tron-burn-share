@@ -30,9 +30,14 @@ class Blocks(unittest.TestCase):
         self.assertEqual(m.fees(got), 6.4285)
 
     def test_a_node_without_receipts_never_makes_an_empty_block(self):
-        body = {"block_header": {"raw_data": {"timestamp": 1}}, "transactions": [tx("a", {})[0]]}
+        body = {"block_header": {"raw_data": {"number": 5, "timestamp": 1}}, "transactions": [tx("a", {})[0]]}
         with mock.patch.object(m, "ask", side_effect=lambda node, path, body_: body if path == "getblockbynum" else []):
             with self.assertRaisesRegex(ValueError, "0 receipts for 1"):
+                m.read_block(5)
+
+    def test_another_block_is_refused(self):
+        with mock.patch.object(m, "ask", return_value={"block_header": {"raw_data": {"number": 9, "timestamp": 1}}}):
+            with self.assertRaisesRegex(ValueError, "asked for block 5, got 9"):
                 m.read_block(5)
 
     def test_ten_different_blocks_of_the_hour_and_the_same_ones_next_time(self):

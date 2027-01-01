@@ -60,8 +60,31 @@ def from_explorer(first, last):
     return rows
 
 
+def read_block(number, tries=6):
+    """The block with this number. The machines behind a public node keep different numbers of days: for an older block one
+    answers with nothing, or with another block. Then the next one is asked, and after the last try this stops."""
+    for attempt in range(tries):
+        block = request(NODE + "/wallet/getblockbynum", {"num": number})
+        head = block.get("block_header", {}).get("raw_data", {})
+        if head.get("number") == number and "timestamp" in head:
+            return block
+        time.sleep(attempt)
+    raise ValueError(f"the node does not have block {number}")
+
+
+def receipts(number, block, tries=6):
+    """The receipts of all transactions of this block, and of no other."""
+    wanted = {tx["txID"] for tx in block.get("transactions", [])}
+    for attempt in range(tries):
+        infos = request(NODE + "/wallet/gettransactioninfobyblocknum", {"num": number})
+        if isinstance(infos, list) and {info.get("id") for info in infos} == wanted and all(info.get("blockNumber") == number for info in infos):
+            return infos
+        time.sleep(attempt)
+    raise ValueError(f"the node does not have the receipts of block {number}")
+
+
 def block_time(number):
-    return request(NODE + "/wallet/getblockbynum", {"num": number})["block_header"]["raw_data"]["timestamp"]
+    return read_block(number)["block_header"]["raw_data"]["timestamp"]
 
 
 def first_block(moment, head):
@@ -78,7 +101,7 @@ def first_block(moment, head):
 
 def block_energy(number):
     total = burned = 0
-    for info in request(NODE + "/wallet/gettransactioninfobyblocknum", {"num": number}):
+    for info in receipts(number, read_block(number)):
         receipt = info.get("receipt", {})
         total += receipt.get("energy_usage_total", 0)
         burned += receipt.get("energy_fee", 0)
