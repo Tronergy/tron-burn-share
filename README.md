@@ -5,7 +5,7 @@
 A transaction with a smart contract, such as sending USDT, needs energy. A sender without energy pays by burning TRX. This list shows how much of all energy on TRON was paid that way on each day since 1 January 2025.
 
 <!-- today:en -->
-On **2026-12-30** burning paid for **16.18%** of all energy used on TRON, about 3,118,038 TRX. Last 7 days: 13.6%. The 7 days before: 8.4%.
+On **2026-12-31** burning paid for **13.26%** of all energy used on TRON, about 2,333,351 TRX. Last 7 days: 14.1%. The 7 days before: 8.7%.
 <!-- end -->
 
 ![Share of TRON energy paid by burning TRX, last 180 days](chart.svg)
@@ -92,7 +92,7 @@ We are [Tronergy](https://tronergy.io). We rent TRON energy, so a high burned sh
 Перевод USDT и любой вызов смарт-контракта в сети TRON требует энергии. Если энергии нет, отправитель платит сжиганием TRX. Здесь видно, какую долю всей энергии оплатили сжиганием в каждый день с 1 января 2025 года.
 
 <!-- today:ru -->
-**2026-12-30** сжигание TRX оплатило **16.18%** всей энергии в сети TRON, около 3,118,038 TRX. За последние 7 дней: 13.6%. За 7 дней до них: 8.4%.
+**2026-12-31** сжигание TRX оплатило **13.26%** всей энергии в сети TRON, около 2,333,351 TRX. За последние 7 дней: 14.1%. За 7 дней до них: 8.7%.
 <!-- end -->
 
 Декабрь 2026 года, сколько TRX сожгли переводы USDT ([данные](data/2026-12)):
@@ -113,7 +113,7 @@ We are [Tronergy](https://tronergy.io). We rent TRON energy, so a high burned sh
 在 TRON 上转 USDT 或调用任何智能合约都需要能量。钱包没有能量时，网络会燃烧 TRX 来支付。这里列出自 2025 年 1 月 1 日起，每天有多少能量是通过燃烧 TRX 支付的。
 
 <!-- today:zh -->
-**2026-12-30**，TRON 网络消耗的能量中有 **16.18%** 通过燃烧 TRX 支付，约 3,118,038 TRX。最近 7 天：13.6%。再往前 7 天：8.4%。
+**2026-12-31**，TRON 网络消耗的能量中有 **13.26%** 通过燃烧 TRX 支付，约 2,333,351 TRX。最近 7 天：14.1%。再往前 7 天：8.7%。
 <!-- end -->
 
 2026 年 12 月，USDT 转账燃烧了多少 TRX（[数据](data/2026-12)）：

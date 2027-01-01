@@ -1,4 +1,4 @@
-{"name": "tron-burn-share", "licence": "CC BY 4.0, credit Tronergy and TronScan", "summary": {"last_day": "2026-12-30", "share": 16.18, "trx_burned": 3118038, "source": "tronscan", "week_share": 13.6, "week_before_share": 8.4, "last_day_as_high": "2025-11-03"}, "days": [
+{"name": "tron-burn-share", "licence": "CC BY 4.0, credit Tronergy and TronScan", "summary": {"last_day": "2026-12-31", "share": 13.26, "trx_burned": 2333351, "source": "tronscan", "week_share": 14.1, "week_before_share": 8.7, "last_day_as_high": "2026-12-30"}, "days": [
   {"day": "2025-01-01", "burn_share_pct": 16.37, "energy_total": 128446125134, "energy_burned": 21026998841, "trx_burned": 4415670, "source": "tronscan"},
   {"day": "2025-01-02", "burn_share_pct": 18.51, "energy_total": 159583500127, "energy_burned": 29541768578, "trx_burned": 6203771, "source": "tronscan"},
   {"day": "2025-01-03", "burn_share_pct": 18.89, "energy_total": 164255299672, "energy_burned": 31022104181, "trx_burned": 6514642, "source": "tronscan"},
@@ -727,5 +727,6 @@
   {"day": "2026-12-27", "burn_share_pct": 12.1, "energy_total": 139562477816, "energy_burned": 16890540611, "trx_burned": 1689054, "source": "tronscan"},
   {"day": "2026-12-28", "burn_share_pct": 14.68, "energy_total": 184022205915, "energy_burned": 27006931419, "trx_burned": 2700693, "source": "tronscan"},
   {"day": "2026-12-29", "burn_share_pct": 15.8, "energy_total": 186863695150, "energy_burned": 29522356508, "trx_burned": 2952236, "source": "tronscan"},
-  {"day": "2026-12-30", "burn_share_pct": 16.18, "energy_total": 192687197956, "energy_burned": 31180377301, "trx_burned": 3118038, "source": "tronscan"}
+  {"day": "2026-12-30", "burn_share_pct": 16.18, "energy_total": 192687197956, "energy_burned": 31180377301, "trx_burned": 3118038, "source": "tronscan"},
+  {"day": "2026-12-31", "burn_share_pct": 13.26, "energy_total": 175945951543, "energy_burned": 23333507042, "trx_burned": 2333351, "source": "tronscan"}
 ]}
